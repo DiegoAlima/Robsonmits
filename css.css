@@ -1126,14 +1126,19 @@ section h2::after {
     .grade {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    
+    .btn.sec {
+        width: 100%;
+        text-align: center;
 }
-
+}
 @media (max-width: 560px) {
     .grade {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
         /* espaçamento menor para caber melhor no celular */
     }
+
 }
 
 /*Formação da sessão parecerias*/
@@ -1223,6 +1228,9 @@ section h2::after {
    VERSÃO DESKTOP (a partir de 901px)
    ========================================================= */
 @media (min-width: 901px) {
+    .parceria-conteudo{
+        width: 90%;
+    }
     .parcerias h2 {
         font-size: clamp(2.2rem, 3.4vw, 3rem);
     }
@@ -1260,8 +1268,8 @@ section h2::after {
    VERSÃO MOBILE (até 900px)
    ========================================================= */
 @media (max-width: 900px) {
-    .parcerias {
-        padding: 44px 16px;
+    .parceria-conteudo {
+        width: 90%;;
     }
 
     .parcerias h2 {
