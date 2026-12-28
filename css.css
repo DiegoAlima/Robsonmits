@@ -10,10 +10,10 @@
     top: 0;
     left: 0;
     width: 100%;
-    height: 80px;
+    height: 150px;
     z-index: 1000;
-    opacity: 0.9;
-    background: transparent;
+    opacity: 0.7;
+    background: black;
     /* Estado no topo: transparente e sem sombra */
 
     box-shadow: none;
@@ -47,8 +47,9 @@
 }
 
 .logo img {
-    width: 150px;
-    height: 100px;
+    margin-top: -10px;
+    width: 180px;
+    height: 150px;
 }
 
 @media(max-width: 900px) {
@@ -63,8 +64,8 @@
 
     .logo img {
         margin-top: -10px;
-        width: 100%;
-        height: 100%;
+        width: 150px;
+        height: 180px;
     }
 }
 
@@ -91,9 +92,9 @@
 }
 
 .menu nav ul li a {
-    font-family: "Poppins", sans-serif;
+    font-family: "Anton SC", sans-serif;
     font-weight: 200s;
-    font-size: 12pt;
+    font-size: 1.8rem;
     display: block;
     padding: 5px 10px;
     color: #fff;
@@ -210,7 +211,7 @@
 }
 
 .menu-mobile nav ul li a {
-    font-family: "Poppins", sans-serif;
+    font-family: "Anton SC", sans-serif;
     font-size: .8rem;
     display: block;
     padding: 18px 25px;
@@ -320,7 +321,7 @@
     width: 60%;
     margin: auto;
     text-align: left;
-    left: 170px;
+    left: 230px;
     position: relative;
     z-index: 2;
     /* Fica acima da camada escura */
@@ -379,6 +380,7 @@
     background-color: #F59E0B;
     margin: left;
     margin: 5px;
+    font-size: 1.8rem;
 }
 
 
@@ -388,7 +390,7 @@
     background: transparent;
     border: 1px solid #fff;
     color: #fff;
-
+    font-size: 1.8rem;
 }
 
 .info-baner .btn.sec:hover {
@@ -746,8 +748,8 @@ section h2::after {
 }
 
 .foto img {
-    width: 380px;
-    height: 600px;
+    width: 400px;
+    height: 100%;
     border-radius: 8px;
 }
 
@@ -854,7 +856,7 @@ section h2::after {
 @media (max-width: 1450px) {
     .foto img {
     width: 350px;
-    height: 525px;
+    height: 100%;
     border-radius: 8px;
 }
 
@@ -863,7 +865,7 @@ section h2::after {
         border-radius: 8px;
         text-align: center;
         width: 100%;
-        height: 255px;
+        height: 100%;
     }
 }
 
@@ -1041,6 +1043,17 @@ section h2::after {
     overflow: hidden;
     cursor: pointer;
 }
+.grade .item img{
+    object-fit: cover;
+    background-position: center;
+    width: 100%;
+    height: 100%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+}
 
 /* Cores alternadas conforme a imagem */
 .grade .item:nth-child(4n + 1) {
@@ -1144,6 +1157,7 @@ section h2::after {
 /*Formação da sessão parecerias*/
 
 .parcerias {
+    width: 100%;
     background: #1F3D2B;
     color: #f4f4f5;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -1185,27 +1199,34 @@ section h2::after {
 
 .parcerias .card {
     width: 100%;
-    height: 200px;
-    background: #1e2023;
-    border: 1px solid rgba(255, 255, 255, 0.04);
+    height: 250px;
+   
     border-radius: 10px;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
     text-align: center;
     color: #f4f4f5;
-    transition: transform 0.2s ease, border-color 0.2s ease;
+    background-color: #07130c;
+
 }
 
-.parcerias .card:hover {
-    transform: translateY(-2px);
-    border-color: rgba(245, 158, 11, 0.45);
+.lista .card img{
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    background-position: center;
+    margin: auto;
+
 }
 
-.parcerias .card i {
-    font-style: normal;
-    line-height: 1;
+.lista .card p{
+    margin-top: -50px;
+     text-align: center;
+    font-family: "Anton SC", sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    font-style: normal;;
+    z-index: 1;
 }
 
 .parcerias .btn {
@@ -1228,9 +1249,6 @@ section h2::after {
    VERSÃO DESKTOP (a partir de 901px)
    ========================================================= */
 @media (min-width: 901px) {
-    .parceria-conteudo{
-        width: 90%;
-    }
     .parcerias h2 {
         font-size: clamp(2.2rem, 3.4vw, 3rem);
     }
@@ -1551,10 +1569,147 @@ section h2::after {
 }
 
 
-.footer {
-    padding: 36px 0;
-    text-align: center;
-    font-size: .9rem;
-    font-family: "Anton SC", sans-serif;
+/*Formatação do rodape*/
+
+.site-footer {
+    width: 100%;
     background-color: #F59E0B;
+    color: #f4f4f5;
+    padding-top: 80px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: "Anton SC", sans-serif;
+}
+
+.footer-container {
+    width: 80%;
+    
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 10px;
+    margin: auto;
+}
+
+.footer-logo {
+    max-width: 140px;
+    height: auto;
+    margin-bottom: 14px;
+    display: block;
+}
+
+.footer-desc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: black;
+    max-width: 320px;
+}
+
+.footer-col h4 {
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    color: black;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-links a {
+    color:black;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.25s ease;
+}
+
+.footer-links a:hover {
+    color: #45835f;
+; /* verde claro para destacar no fundo escuro */
+}
+
+.footer-socials {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+.footer-socials a {
+    color: #07130C;
+    text-decoration: none;
+    font-size: 0.85rem;
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.footer-socials a:hover {
+    background-color: rgba(74, 222, 128, 0.12);
+    border-color: #07130C;
+;
+}
+
+.footer-bottom {
+    width: 30%;
+    margin: 40px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid rgb(253, 253, 253);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: black;
+}
+
+.footer-warning {
+    color: black;
+}
+
+/* Responsividade: Tablets */
+@media (max-width: 900px) {
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Responsividade: Celulares */
+@media (max-width: 600px) {
+    .site-footer {
+        padding: 40px 20px 20px;
+        text-align: center;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .footer-logo {
+        margin: 0 auto 14px;
+    }
+
+    .footer-desc {
+        margin: 0 auto;
+    }
+
+    .footer-socials {
+        justify-content: center;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
 }
