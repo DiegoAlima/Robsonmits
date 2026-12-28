@@ -311,7 +311,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.35) 20%);
+    background: linear-gradient(50deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.35) 10%);
     z-index: 1;
 }
 
@@ -630,6 +630,7 @@
         line-height: 1.2;
         margin-bottom: 16px;
         text-wrap: balance;
+        font-family: Impact, sans-serif;
     }
 
     .info-baner h1 span {
@@ -638,13 +639,13 @@
     }
 
     .info-baner p {
-        width: 80%;
+        width: 100%;
         font-size: 1rem;
-        text-wrap: balance;
         line-height: 1.6;
         color: #e2e8f0;
         margin-bottom: 28px;
         text-align: left;
+        font-family: Impact, sans-serif;
     }
 
     /* Botões */
