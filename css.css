@@ -457,6 +457,7 @@
 }
 
 @media (max-width: 1250px) {
+
     .cabecalho {
         width: 100%;
         min-height: 85vh;
@@ -745,16 +746,25 @@ section h2::after {
 }
 
 .foto img {
-    width: 350px;
-    height: 550px;
+    width: 380px;
+    height: 600px;
     border-radius: 8px;
 }
 
 .texto-sobre {
-    width: 60%;
+    width: 100%;
     height: 100%;
     text-align: left;
-    margin: 0 20px;
+    margin-left: 20px;
+
+}
+
+@media (max-width: 1450px) {
+    .texto-sobre {
+
+        text-align: left;
+        margin-left: 50px;
+    }
 }
 
 .texto-sobre h2 {
@@ -810,8 +820,8 @@ section h2::after {
 
 .texto-sobre .card i {
     font-style: normal;
-    font-size: 1.5rem;
-    margin-top:-30px;
+    font-size: 1.0rem;
+    margin-top: -30px;
     display: block;
     font-family: "Anton SC", sans-serif;
     -webkit-text-stroke: 1px #000000;
@@ -827,21 +837,40 @@ section h2::after {
 .cards {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
+    gap: 34px;
     margin-top: 26px;
+
+    margin: 0 auto;
 }
 
 .card {
     background: #202327;
     border-radius: 8px;
     text-align: center;
-    width: 230px;
-    height: 350px;
+    width: 100%;
+    height: 500px;
 }
-.card img{
+
+@media (max-width: 1450px) {
+    .foto img {
+    width: 350px;
+    height: 525px;
+    border-radius: 8px;
+}
+
+    .card {
+        background: #202327;
+        border-radius: 8px;
+        text-align: center;
+        width: 100%;
+        height: 255px;
+    }
+}
+
+.card img {
     width: 100%;
     height: 100%;
-     border-radius: 8px;
+    border-radius: 8px;
 }
 
 @media (max-width: 900px) {
@@ -889,6 +918,7 @@ section h2::after {
     .texto-sobre .cards {
         grid-template-columns: repeat(2, 1fr);
         margin-top: 28px;
+
     }
 
     .card,
@@ -918,4 +948,605 @@ section h2::after {
         height: 100%;
         object-fit: contain;
     }
+}
+
+/*Formatação da galeria*/
+.galeria {
+    width: 100%;
+    background: #111213;
+    color: #f2f2f2;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.galeria-conteudo {
+    width: 80%;
+    padding-top: 80px;
+    padding-bottom: 80px;
+    margin: auto;
+}
+
+.galeria h2 {
+    margin: 0;
+    font-size: clamp(2.1rem, 3.5vw, 3rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    transform: scaleX(0.88);
+    transform-origin: left center;
+}
+
+.galeria h2::after {
+    content: "";
+    display: block;
+    width: 68px;
+    height: 4px;
+    background: #f59e0b;
+    margin-top: 14px;
+}
+
+.galeria .sub {
+    margin: 18px 0 22px;
+    color: #d4d4d8;
+    font-size: 0.98rem;
+}
+
+/* Filtros */
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.filtros button {
+    background: #232527;
+    color: #e4e4e7;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.filtros button:hover {
+    background: #2f3236;
+}
+
+.filtros button.on {
+    background: #f59e0b;
+    color: #111213;
+    border-color: #f59e0b;
+    font-weight: 700;
+}
+
+/* Grade 4 colunas x 2 linhas */
+.grade {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.item {
+    position: relative;
+    aspect-ratio: 1.08 / 1;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    color: #f4f4f5;
+    font-size: 0.95rem;
+    font-weight: 500;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* Cores alternadas conforme a imagem */
+.grade .item:nth-child(4n + 1) {
+    background: #23472c;
+}
+
+/* verde */
+.grade .item:nth-child(4n + 2) {
+    background: #3b2d12;
+}
+
+/* marrom */
+.grade .item:nth-child(4n + 3) {
+    background: #2c2f33;
+}
+
+/* cinza */
+.grade .item:nth-child(4n + 4) {
+    background: #254a2e;
+}
+
+/* verde */
+.grade .item:nth-child(5) {
+    background: #3b2d12;
+}
+
+/* marrom */
+.grade .item:nth-child(6) {
+    background: #2c2f33;
+}
+
+/* cinza */
+.grade .item:nth-child(7) {
+    background: #23472c;
+}
+
+/* verde */
+.grade .item:nth-child(8) {
+    background: #3b2d12;
+}
+
+/* marrom */
+
+/* Triângulo laranja dos vídeos */
+.item.v::before {
+    content: "";
+    position: absolute;
+    border-style: solid;
+    border-width: 11px 0 11px 19px;
+    border-color: transparent transparent transparent #f59e0b;
+    pointer-events: none;
+}
+
+/* Botão secundário */
+.btn.sec {
+    display: inline-block;
+    padding: 13px 26px;
+    border: 1.5px solid #e4e4e7;
+    border-radius: 6px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.btn.sec:hover {
+    background: #ffffff;
+    color: #111213;
+}
+
+/* Responsividade */
+
+@media (max-width: 1024px) {
+
+    .galeria-conteudo {
+        width: 90%;
+        padding-top: 80px;
+        padding-bottom: 80px;
+        margin: auto;
+    }
+
+    .grade {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .grade {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        /* espaçamento menor para caber melhor no celular */
+    }
+}
+
+/*Formação da sessão parecerias*/
+
+.parcerias {
+    background: #1F3D2B;
+    color: #f4f4f5;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.parceria-conteudo {
+    width: 80%;
+    padding-top: 80px;
+    padding-bottom: 80px;
+    margin: auto;
+}
+
+.parcerias h2 {
+    margin: 0;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    transform: scaleX(0.88);
+    transform-origin: left center;
+}
+
+.parcerias h2::after {
+    content: "";
+    display: block;
+    width: 68px;
+    height: 4px;
+    background: #f59e0b;
+    margin-top: 14px;
+}
+
+.parcerias .sub {
+    color: #d4d4d8;
+}
+
+.parcerias .lista {
+    display: grid;
+}
+
+.parcerias .card {
+    width: 100%;
+    height: 200px;
+    background: #1e2023;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #f4f4f5;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.parcerias .card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(245, 158, 11, 0.45);
+}
+
+.parcerias .card i {
+    font-style: normal;
+    line-height: 1;
+}
+
+.parcerias .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #f59e0b;
+    color: #111213;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 6px;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.parcerias .btn:hover {
+    background: #fbbf24;
+}
+
+/* =========================================================
+   VERSÃO DESKTOP (a partir de 901px)
+   ========================================================= */
+@media (min-width: 901px) {
+    .parcerias h2 {
+        font-size: clamp(2.2rem, 3.4vw, 3rem);
+    }
+
+    .parcerias .sub {
+        margin: 22px 0 34px;
+        font-size: 1rem;
+    }
+
+    .parcerias .lista {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .parcerias .card {
+        min-height: 220px;
+        padding: 28px 22px;
+        gap: 18px;
+        font-size: 0.98rem;
+        font-weight: 500;
+    }
+
+    .parcerias .card i {
+        font-size: 1.85rem;
+    }
+
+    .parcerias .btn {
+        margin-top: 34px;
+        padding: 13px 24px;
+        font-size: 0.92rem;
+    }
+}
+
+/* =========================================================
+   VERSÃO MOBILE (até 900px)
+   ========================================================= */
+@media (max-width: 900px) {
+    .parcerias {
+        padding: 44px 16px;
+    }
+
+    .parcerias h2 {
+        font-size: 2rem;
+    }
+
+    .parcerias h2::after {
+        width: 56px;
+        margin-top: 12px;
+    }
+
+    .parcerias .sub {
+        margin: 16px 0 24px;
+        font-size: 0.95rem;
+        line-height: 1.45;
+    }
+
+    .parcerias .lista {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .parcerias .card {
+        min-height: 148px;
+        padding: 20px 14px;
+        gap: 12px;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    .parcerias .card i {
+        font-size: 1.55rem;
+    }
+
+    .parcerias .btn {
+        margin-top: 24px;
+        width: 100%;
+        padding: 14px 20px;
+        font-size: 0.95rem;
+    }
+}
+
+/* Formatação do formulário */
+.contato {
+    width: 100%;
+    min-height: 85vh;
+    height: auto;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    color: #f4f4f5;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.contato-conteudo {
+    width: 80%;
+    max-width: 1400px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.85fr);
+    gap: 64px;
+    align-items: start;
+}
+
+.contato-bg {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -120px;
+    height: calc(100% + 240px);
+    background-image: url("img/fundo-floresta.jpeg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.contato::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(14, 24, 17, 0.84), rgba(14, 24, 17, 0.62));
+    z-index: 1;
+    pointer-events: none;
+}
+
+.contato h2 {
+    width: 100%;
+    margin: 0;
+    font-size: clamp(2.1rem, 3.2vw, 2.9rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    transform: scaleX(0.88);
+    transform-origin: left center;
+}
+
+.contato h2::after {
+    content: "";
+    display: block;
+    width: 68px;
+    height: 4px;
+    background: #f59e0b;
+    margin-top: 14px;
+}
+
+.contato .sub {
+    margin: 20px 0 28px;
+    color: #d7ded8;
+    font-size: 0.98rem;
+}
+
+/* Formulário */
+#f {
+    display: flex;
+    flex-direction: column;
+}
+
+#f label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #f4f4f5;
+    margin-bottom: 8px;
+}
+
+#f input,
+#f select,
+#f textarea {
+    width: 100%;
+    box-sizing: border-box;
+    background: #ffffff;
+    color: #18181b;
+    border: 1px solid #d4d4d8;
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    margin-bottom: 18px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#f input:focus,
+#f select:focus,
+#f textarea:focus {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+}
+
+#f textarea {
+    min-height: 128px;
+    resize: vertical;
+}
+
+#f .btn {
+    width: 100%;
+    padding: 14px 20px;
+    margin-top: 6px;
+    background: #f59e0b;
+    color: #111213;
+    border: none;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#f .btn:hover {
+    background: #fbbf24;
+}
+
+/* Coluna Contatos diretos */
+.contato .dados {
+    padding-top: 2px;
+}
+
+.contato .dados h2 {
+    margin-bottom: 28px;
+}
+
+.contato .dados p {
+    margin: 0 0 22px;
+    color: #e4e4e7;
+    font-size: 0.98rem;
+    line-height: 1.5;
+}
+
+.contato .dados b {
+    display: block;
+    color: #f59e0b;
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+}
+
+/* =========================================================
+   DESKTOP (a partir de 901px)
+   ========================================================= */
+@media (min-width: 901px) {
+    .contato {
+        padding: 64px 0;
+        background-image: url("img/fundo-floresta.jpeg");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }
+
+    .contato-bg {
+        display: none;
+    }
+}
+
+/* =========================================================
+   MOBILE (até 900px)
+   ========================================================= */
+@media (max-width: 900px) {
+    .contato {
+        padding: 48px 0;
+    }
+
+    .contato-conteudo {
+        width: 90%;
+        /* evita ficar estreito demais no celular; troque para 80% se quiser à risca */
+        grid-template-columns: 1fr;
+        gap: 44px;
+    }
+
+    .contato-bg {
+        top: -80px;
+        height: calc(100% + 160px);
+    }
+
+    .contato h2 {
+        font-size: 1.95rem;
+    }
+
+    .contato h2::after {
+        width: 56px;
+        margin-top: 12px;
+    }
+
+    .contato .sub {
+        margin: 16px 0 24px;
+        font-size: 0.94rem;
+    }
+
+    #f input,
+    #f select,
+    #f textarea {
+        padding: 13px 14px;
+        font-size: 1rem;
+        margin-bottom: 16px;
+    }
+
+    .contato .dados h2 {
+        margin-bottom: 22px;
+    }
+
+    .contato .dados p {
+        margin-bottom: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contato-bg {
+        transform: none !important;
+    }
+}
+
+
+.footer {
+    padding: 36px 0;
+    text-align: center;
+    font-size: .9rem;
+    font-family: "Anton SC", sans-serif;
+    background-color: #F59E0B;
 }
