@@ -13,7 +13,7 @@
     height: 150px;
     z-index: 1000;
     opacity: 0.7;
-    background: black;
+    background: transparent;
     /* Estado no topo: transparente e sem sombra */
 
     box-shadow: none;
@@ -152,7 +152,7 @@
     border-radius: 12px;
     cursor: pointer;
     box-shadow: 0 8px 20px rgba(0, 0, 0, .3);
-
+    
     flex-direction: column;
     justify-content: center;
     align-items: center;
@@ -1229,6 +1229,23 @@ section h2::after {
     z-index: 1;
 }
 
+@media (max-width: 901px) {
+
+.lista .card img{
+    width: 80px;
+    height: 80px;
+   
+
+}
+
+.lista .card p{
+    margin-top: -70px;
+    font-size: 1rem;
+    
+}
+
+}
+
 .parcerias .btn {
     display: inline-flex;
     align-items: center;
@@ -1656,7 +1673,7 @@ section h2::after {
 }
 
 .footer-bottom {
-    width: 30%;
+    width: 60%;
     margin: 40px auto 0;
     padding-top: 20px;
     border-top: 1px solid rgb(253, 253, 253);
