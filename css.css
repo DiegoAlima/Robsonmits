@@ -1022,7 +1022,7 @@ section h2::after {
     font-size: clamp(1.9rem, 3.2vw, 2.6rem);
     margin: 0 0 0.75rem;
     line-height: 1.15;
-    
+
 }
 
 .seguranca-header p {
@@ -1068,13 +1068,13 @@ section h2::after {
 }
 
 .seg-tag.mito {
-    color: #ffd5ce;
+    color: #e74b30;
     background: rgba(224, 90, 71, 0.2);
     border: 1px solid rgba(224, 90, 71, 0.4);
 }
 
 .seg-tag.verdade {
-    color: #cdf5d9;
+    color: #66f090;
     background: rgba(61, 163, 93, 0.2);
     border: 1px solid rgba(61, 163, 93, 0.4);
 }
@@ -1165,9 +1165,10 @@ section h2::after {
 
 /* Responsivo */
 @media (max-width: 900px) {
-    .seguranca-container{
+    .seguranca-container {
         width: 90%;
     }
+
     .seguranca-grid {
         grid-template-columns: 1fr;
     }
@@ -1758,6 +1759,7 @@ section h2::after {
 @media (max-width: 900px) {
     .contato {
         padding: 48px 0;
+        background-color: #000000;
     }
 
     .contato-conteudo {
@@ -1765,11 +1767,13 @@ section h2::after {
         /* evita ficar estreito demais no celular; troque para 80% se quiser à risca */
         grid-template-columns: 1fr;
         gap: 44px;
+
+
     }
 
     .contato-bg {
         top: -80px;
-        height: calc(100% + 160px);
+        display: none;
     }
 
     .contato h2 {
@@ -1813,17 +1817,19 @@ section h2::after {
 /*Formatação do rodape*/
 
 .site-footer {
-    width: 60%;
+    width: 100%;
     margin: auto;
-    background-color: #fff;
+    background-color: #d2d3d4;
     color: #f4f4f5;
     padding-top: 80px;
+    padding-bottom: 80px;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
     font-family: "Anton SC", sans-serif;
+
 }
 
 .footer-container {
-    width: 100%;
+    width: 60%;
     display: grid;
     grid-template-columns: 1.5fr 1fr 1fr;
     margin: auto;
@@ -1849,7 +1855,7 @@ section h2::after {
     text-transform: uppercase;
     letter-spacing: 1px;
     margin-bottom: 16px;
-    color: black;
+    color: #F59E0B;
 }
 
 
@@ -1878,9 +1884,10 @@ section h2::after {
 
     transition: .35s;
     text-decoration: none;
-    color: #000000;
+    color: black;
 
 }
+
 .footer-links {
     list-style: none;
     padding: 0;
@@ -1911,19 +1918,18 @@ section h2::after {
 }
 
 .footer-socials a {
-    color: #07130C;
+    color: #F59E0B;
     text-decoration: none;
     font-size: 0.85rem;
     padding: 8px 14px;
     border-radius: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    border: 1px solid rgb(17, 17, 17);
     transition: background-color 0.25s ease, border-color 0.25s ease;
-    border: 1px solid #d4d4d8;
 }
 
 .footer-socials a:hover {
     background-color: rgba(74, 222, 128, 0.12);
-    border-color: #07130C;
+    border-color: #b3b6b4;
     ;
 }
 
@@ -1931,7 +1937,6 @@ section h2::after {
     width: 60%;
     margin: auto;
     padding-top: 80px;
-    border-top: 1px solid rgb(253, 253, 253);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1946,29 +1951,62 @@ section h2::after {
 
 /* Responsividade: Tablets */
 @media (max-width: 900px) {
+    .site-footer {
+        width: 100%;
+        background-image:
+        linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+        url("img/baner-mobile.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+        position: relative;
+        overflow: hidden;
+    }
+
     .footer-container {
+        width: 100%;
         grid-template-columns: 1fr 1fr;
+        margin: auto;
+        text-align: center;
+
     }
 
     .footer-brand {
         grid-column: 1 / -1;
     }
-    
-
-/*Redes sociais*/
-
-.footer-social {
-    font-family: "Poppins", sans-serif;
-    display: flex;
-    width: 100%;
-    text-align: center;
-}
-
-.footer-social a {
-    font-family: "Poppins", sans-serif;
-     margin: auto;
+   
+    .footer-links a {
+    color: #FFFFFF;
 
 }
+   .footer-desc {
+    color: #fff;
+
+}
+
+ .footer-bottom {
+    color: #fff;
+}
+
+.footer-warning {
+    color: #fff;
+}
+
+    /*Redes sociais*/
+
+    .footer-social {
+        font-family: "Poppins", sans-serif;
+        display: flex;
+        width: 50%;
+        text-align: center;
+        margin: auto;
+    }
+
+    .footer-social a {
+        font-family: "Poppins", sans-serif;
+        margin: auto;
+
+    }
 }
 
 /* Responsividade: Celulares */
@@ -1976,11 +2014,15 @@ section h2::after {
     .site-footer {
         width: 100%;
         text-align: center;
+        margin: auto;
     }
-
+    .footer-social a {
+        color: #Fff;
+    }
     .footer-container {
         grid-template-columns: 1fr;
         gap: 32px;
+        margin: auto;
     }
 
     .footer-logo {
