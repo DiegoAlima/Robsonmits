@@ -1429,7 +1429,7 @@ section h2::after {
     flex-direction: column;
     text-align: center;
     color: #f4f4f5;
-    background: linear-gradient(155deg, #FFFFFF, #F59E0B);
+    background-color: #1A211C;
 }
 
 .lista .card img {
@@ -1445,10 +1445,10 @@ section h2::after {
     margin-top: -50px;
     text-align: center;
     font-family: "Anton SC", sans-serif;
-    font-weight: 800;
+    font-weight: 200;
     font-size: 1.5rem;
     font-style: normal;
-    -webkit-text-stroke: 1px #333333;
+
     z-index: 1;
 }
 
