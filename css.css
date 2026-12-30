@@ -94,7 +94,7 @@
 .menu nav ul li a {
     font-family: "Anton SC", sans-serif;
     font-weight: 200s;
-    font-size: 1.5rem;
+    font-size: 1.2rem;
     display: block;
     padding: 5px 10px;
     color: #fff;
@@ -104,7 +104,7 @@
 
 @media(max-width:1900px) {
     .menu nav ul li a {
-        font-size: 1.2rem;
+        font-size: 1.1rem;
     }
 }
 
