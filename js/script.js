@@ -1,3 +1,22 @@
+(() => {
+  const secao = document.querySelector("#contato");
+  const bg = secao?.querySelector(".contato-bg");
+  console.log({ secao, bg, anim: getComputedStyle(bg).animationName });
+
+  let n = 0;
+  const onScroll = () => {
+    n++;
+    const r = secao.getBoundingClientRect();
+    const y = ((window.innerHeight - r.top) / (window.innerHeight + r.height) - 0.5) * 180;
+    bg.style.setProperty("transform", `translate3d(0, ${y.toFixed(1)}px, 0)`, "important");
+    if (n % 10 === 1) console.log("scroll #" + n, "y =", y.toFixed(1));
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true, capture: true });
+  document.addEventListener("scroll", onScroll, { passive: true, capture: true });
+  onScroll();
+})();
+
  // cola o menu no topo com rolagem suave
 
         const header = document.getElementById('header');
@@ -143,3 +162,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
     observer.observe(secaoNumeros);
 });
+
+  /* CONTROLE DE ROLAGEM AUTOMÁTICA SUAVE */
+            const velocidade = 0.3; // Ajuste aqui: 0.3 (bem devagar), 0.5 (suave), 1 (mais rápido)
+            let isDragging = false;
+            let isTouching = false;
+            let isHovering = false;
+            let isButtonScrolling = false;
+            let scrollAcumulado = 0;
+            let buttonTimeout;
+
+            function autoScroll() {
+                if (!isDragging && !isTouching && !isHovering && !isButtonScrolling) {
+                    scrollAcumulado += velocidade;
+
+                    if (scrollAcumulado >= 1) {
+                        const pixels = Math.floor(scrollAcumulado);
+                        ultraSlider.scrollLeft += pixels;
+                        scrollAcumulado -= pixels;
+
+                        // Quando chegar ao final, volta suavemente para o começo
+                        if (ultraSlider.scrollLeft + ultraSlider.clientWidth >= ultraSlider.scrollWidth - 1) {
+                            ultraSlider.scrollLeft = 0;
+                        }
+                    }
+                }
+                requestAnimationFrame(autoScroll);
+            }
